@@ -1,0 +1,150 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root {
+    --background: 240 20% 99%;
+    --foreground: 240 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+
+    --primary: 260 65% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 20% 96%;
+    --secondary-foreground: 240 10% 10%;
+
+    --muted: 240 15% 95%;
+    --muted-foreground: 240 5% 46%;
+
+    --accent: 320 72% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 12% 91%;
+    --input: 240 12% 91%;
+    --ring: 260 65% 58%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(260, 65%, 58%), hsl(320, 72%, 62%), hsl(200, 80%, 60%));
+    --gradient-hero: linear-gradient(160deg, hsl(260, 40%, 96%), hsl(320, 40%, 96%), hsl(200, 40%, 96%));
+    --gradient-mesh: radial-gradient(ellipse at 20% 50%, hsla(260, 65%, 58%, 0.15) 0%, transparent 50%),
+                     radial-gradient(ellipse at 80% 20%, hsla(320, 72%, 62%, 0.12) 0%, transparent 50%),
+                     radial-gradient(ellipse at 50% 80%, hsla(200, 80%, 60%, 0.1) 0%, transparent 50%);
+    --shadow-glow: 0 0 60px -12px hsla(260, 65%, 58%, 0.25);
+    --shadow-card: 0 1px 3px hsla(240, 10%, 10%, 0.04), 0 8px 24px hsla(240, 10%, 10%, 0.06);
+    --shadow-card-hover: 0 4px 12px hsla(240, 10%, 10%, 0.06), 0 16px 40px hsla(240, 10%, 10%, 0.1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 240 15% 8%;
+    --foreground: 240 10% 95%;
+
+    --card: 240 15% 12%;
+    --card-foreground: 240 10% 95%;
+
+    --popover: 240 15% 12%;
+    --popover-foreground: 240 10% 95%;
+
+    --primary: 260 65% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 15% 18%;
+    --secondary-foreground: 240 10% 95%;
+
+    --muted: 240 15% 18%;
+    --muted-foreground: 240 10% 60%;
+
+    --accent: 320 72% 68%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 12% 20%;
+    --input: 240 12% 20%;
+    --ring: 260 65% 65%;
+
+    --gradient-hero: linear-gradient(160deg, hsl(260, 30%, 12%), hsl(320, 20%, 10%), hsl(200, 20%, 10%));
+    --gradient-mesh: radial-gradient(ellipse at 20% 50%, hsla(260, 65%, 58%, 0.1) 0%, transparent 50%),
+                     radial-gradient(ellipse at 80% 20%, hsla(320, 72%, 62%, 0.08) 0%, transparent 50%),
+                     radial-gradient(ellipse at 50% 80%, hsla(200, 80%, 60%, 0.06) 0%, transparent 50%);
+    --shadow-glow: 0 0 60px -12px hsla(260, 65%, 65%, 0.2);
+    --shadow-card: 0 1px 3px hsla(0, 0%, 0%, 0.2), 0 8px 24px hsla(0, 0%, 0%, 0.15);
+    --shadow-card-hover: 0 4px 12px hsla(0, 0%, 0%, 0.2), 0 16px 40px hsla(0, 0%, 0%, 0.25);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-bg {
+    background: var(--gradient-primary);
+  }
+
+  .mesh-bg {
+    background-image: var(--gradient-mesh);
+    background-color: hsl(var(--background));
+  }
+
+  .glow-shadow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-shadow-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+}
